@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Resume</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+    header {
+      text-align: center;
+      border-bottom: 2px solid #444;
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0;
+      color: #2c3e50;
+    }
+    h2 {
+      color: #1a73e8;
+      margin-top: 25px;
+    }
+    section {
+      margin-bottom: 20px;
+      padding: 10px;
+      background: #fff;
+      border-radius: 6px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    ul {
+      list-style-type: square;
+      padding-left: 20px;
+    }
+    a {
+      color: #1a73e8;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    #downloadBtn {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      background: #1a73e8;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    #downloadBtn:hover {
+      background: #0c5cc0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SUNKARA CHARAN TEJA</h1>
+    <p>Email: <a href="mailto:srilakshmivelivala8888@gmail.com">srilakshmivelivala8888@gmail.com</a></p>
+    <p>Phone: <a href="tel:+919059110459">+91-9392841469</a></p>
+    <p>Location: Eluru, AP, India</p>
+  </header>
+
+  <section>
+    <h2>Objective</h2>
+    <p>I want to learn programming and build a career in software development.</p>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <ul>
+      <li>B.Tech in Computer Science (AI&ML) – SASI INSTITUTION OF TECHNOLOGY AND ENGINEERING (2024–2028)</li>
+      <li>Intermediate – Sri Chaitanya Junior College (2022–2024)</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <ul>
+      <li>C Programming</li>
+      <li>JavaScript</li>
+      <li>HTML</li>
+      <li>Data Structures</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <ul>
+      <li>
+        AI Resume Skill Analyzer (Python & NLP)
+        <p>Built a tool to analyze resumes and suggest skills using Natural Language Processing.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <ul>
+      <li>Internship at HUEBITS – Worked on basic web development tasks.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Interests</h2>
+    <ul>
+      <li>Web Development</li>
+      <li>Competitive Programming</li>
+      <li>Machine Learning</li>
+    </ul>
+  </section>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script>
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF("p", "pt", "a4");
+
+      html2canvas(document.body).then(canvas => {
+        const imgData = canvas.toDataURL("image/png");
+        const imgProps = doc.getImageProperties(imgData);
+        const pdfWidth = doc.internal.pageSize.getWidth();
+        const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+
+        doc.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight);
+        doc.save("SriLakshmi_Resume.pdf");
+      });
+    });
+  </script>
+</body>
+</html>
